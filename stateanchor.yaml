@@ -1,0 +1,39 @@
+service: stateanchor-demo
+version: 1.0.0
+info:
+  title: Demo API
+  description: Mock API for StateAnchor testing
+server:
+  url: https://api.stateanchor-demo.dev
+endpoints:
+  - method: GET
+    path: /users
+    response:
+      type: array
+      items:
+        fields:
+          - name: id
+            type: string
+          - name: name
+            type: string
+          - name: email
+            type: string
+  - method: GET
+    path: /users/{id}
+    response:
+      type: object
+      fields:
+        - name: id
+          type: string
+        - name: name
+          type: string
+        - name: email
+          type: string
+  - method: POST
+    path: /users
+    request:
+      fields:
+        - name: name
+          type: string
+        - name: email
+          type: string
